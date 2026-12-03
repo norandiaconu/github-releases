@@ -1,0 +1,13 @@
+<div class="toolbar" role="banner">
+    <span class="ml30">github-releases</span>
+</div>
+<div class="content" role="main">
+    <input type="text" [(ngModel)]="loadedToken" placeholder="{{ loadedToken }}" />
+    <button (click)="getReleases(loadedToken)">Get Releases</button>
+    <button (click)="resetToken()">Reset Token</button>
+    <ul>
+        @for (release of releases; track release) {
+            <li>{{ release.text }}</li>
+        }
+    </ul>
+</div>
