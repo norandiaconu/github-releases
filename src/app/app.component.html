@@ -2,12 +2,20 @@
     <span class="ml30">github-releases</span>
 </div>
 <div class="content" role="main">
-    <input type="text" [(ngModel)]="loadedToken" placeholder="{{ loadedToken }}" />
-    <button (click)="getReleases(loadedToken)">Get Releases</button>
-    <button (click)="resetToken()">Reset Token</button>
-    <ul>
-        @for (release of releases; track release) {
-            <li>{{ release.text }}</li>
-        }
-    </ul>
+    <div class="release">
+        <span class="pat release-text">GitHub PAT: </span>
+        <input type="text" [(ngModel)]="loadedToken" placeholder="{{ loadedToken }}" />
+    </div>
+    <br />
+    <div class="buttons">
+        <button class="btn" (click)="getReleases(loadedToken)">Get Releases</button>
+        <button class="btn" (click)="resetToken()">Reset Token</button>
+    </div>
+    <br />
+    @for (release of releases; track release) {
+        <div class="release">
+            <div class="release-text">{{ release.text }}</div>
+            <div [class]="release.withinDays ? 'within-days' : 'outside-days'">{{ release.date }}</div>
+        </div>
+    }
 </div>
